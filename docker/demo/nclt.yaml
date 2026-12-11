@@ -1,0 +1,34 @@
+# IMM-LIO config for NCLT (Velodyne HDL-32E + Microstrain MS25 IMU), for bags made by nclt_to_bag.py.
+# Extrinsic: LiDAR pose in the IMU frame. The MS25 is taken as aligned with the NCLT body frame;
+# Velodyne in body frame from the NCLT paper: [0.002, -0.004, -0.957] m, rpy [0.807, 0.166, -90.703] deg.
+common:
+    lid_topic:  "/velodyne_points"
+    imu_topic:  "/imu/data"
+    time_sync_en: false
+    time_offset_lidar_to_imu: 0.0
+preprocess:
+    lidar_type: 2
+    scan_line: 32
+    scan_rate: 10
+    timestamp_unit: 0            # time field in seconds
+    blind: 2
+mapping:
+    acc_cov: 0.1
+    gyr_cov: 0.1
+    b_acc_cov: 0.0001
+    b_gyr_cov: 0.0001
+    fov_degree:    180
+    det_range:     100.0
+    extrinsic_est_en:  false
+    extrinsic_T: [ 0.002, -0.004, -0.957 ]
+    extrinsic_R: [ -0.0122693,  0.9998251, -0.0141188,     # Rz(yaw) Ry(pitch) Rx(roll)
+                   -0.9999205, -0.0123089, -0.0027239,
+                   -0.0028972,  0.0140843,  0.9998966 ]
+publish:
+    path_en:  false
+    scan_publish_en:  true
+    dense_publish_en: false
+    scan_bodyframe_pub_en: false
+pcd_save:
+    pcd_save_en: false
+    interval: -1

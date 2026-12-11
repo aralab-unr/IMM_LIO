@@ -1,0 +1,11 @@
+<launch>
+  <!-- IMM-LIO on NCLT bags made by nclt_to_bag.py; headless (no rviz), same node params as launch/velodyne.launch -->
+  <rosparam command="load" file="/opt/demo/nclt.yaml" />
+  <param name="feature_extract_enable" type="bool" value="0"/>
+  <param name="point_filter_num" type="int" value="4"/>
+  <param name="max_iteration" type="int" value="3" />
+  <param name="filter_size_surf" type="double" value="0.5" />
+  <param name="filter_size_map" type="double" value="0.5" />
+  <param name="cube_side_length" type="double" value="1000" />
+  <node pkg="imm_lio" type="immlio_mapping" name="laserMapping" output="log" required="true" />
+</launch>
